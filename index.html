@@ -9,61 +9,62 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
-        :root {
-            --primary: #2c3e50; --purple: #6a1b9a; --blue: #2980b9; --bg: #f8f9fa; --white: #ffffff;
-        }
-
+        :root { --primary: #2c3e50; --purple: #6a1b9a; --blue: #2980b9; --bg: #f8f9fa; --white: #ffffff; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--primary); line-height: 1.6; }
 
-        .cover-photo { width: 100%; height: 350px; background: #fff; display: flex; justify-content: center; overflow: hidden; border-bottom: 5px solid var(--purple); }
+        .cover-photo { width: 100%; height: 350px; background: #fff; display: flex; justify-content: center; border-bottom: 5px solid var(--purple); }
         .cover-photo img { width: 100%; height: 100%; object-fit: contain; }
 
         nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .nav-links a { text-decoration: none; color: var(--primary); margin: 0 10px; font-weight: 700; font-size: 0.9rem; }
-        .nav-links a.highlight-link { color: var(--purple); border-bottom: 2px solid var(--purple); }
-
-        .admin-login-btn { background: var(--purple); color: white; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; border: none; }
+        .admin-login-btn { background: var(--purple); color: white; padding: 6px 15px; border-radius: 20px; cursor: pointer; border: none; font-weight: bold; font-size: 0.8rem; }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 
         #adminPanel { display: none; background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 40px; border: 2px dashed var(--blue); }
         .form-group { margin-bottom: 15px; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
-        
-        .file-upload-wrapper { border: 2px dotted #ccc; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; background: #fafafa; transition: 0.3s; }
-        .file-upload-wrapper:hover { border-color: var(--blue); background: #f0f7ff; }
-
         .btn-publish { background: var(--blue); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
 
-        .section-title { text-align: center; color: var(--purple); margin-bottom: 30px; font-weight: 900; }
+        .section-title { text-align: center; color: var(--purple); margin: 40px 0 30px; font-weight: 900; font-size: 2rem; }
+        
         .info-card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 5px solid var(--blue); }
 
         .events-grid-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        @media (max-width: 992px) { .events-grid-triple { grid-template-columns: 1fr; } .cover-photo { height: 200px; } }
+        @media (max-width: 992px) { .events-grid-triple { grid-template-columns: 1fr; } }
 
-        .column { background: #fff; padding: 20px; border-radius: 15px; min-height: 300px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .column-h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; color: var(--purple); text-align: center; font-size: 1.1rem; }
+        .column { background: #fff; padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; height: 500px; overflow: hidden; }
+        .column-h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; color: var(--purple); text-align: center; font-weight: 700; }
 
-        .event-card { background: #fcfcfc; border: 1px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 15px; position: relative; }
-        .event-card img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; display: block; }
+        .scroll-area { flex: 1; overflow-y: auto; padding-left: 5px; }
+        .scroll-area::-webkit-scrollbar { width: 4px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+        .post-card { background: #fcfcfc; border: 1px solid #eee; border-radius: 10px; padding: 12px; margin-bottom: 15px; position: relative; }
+        .post-card h4 { font-size: 0.9rem; color: var(--purple); margin-bottom: 10px; cursor: pointer; font-weight: 700; line-height: 1.4; }
         
-        .delete-btn { position: absolute; top: 10px; left: 10px; background: rgba(234, 67, 53, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 0.7rem; display: none; align-items: center; justify-content: center; z-index: 5; }
+        .thumb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+        .thumb-grid img { width: 100%; height: 70px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd; }
+        
+        .more-box { width: 100%; height: 70px; background: #f0f0f0; border: 2px dashed #ccc; border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: #666; }
+        .more-box i { font-size: 1.2rem; }
+        .more-box span { font-size: 0.7rem; font-weight: bold; }
 
-        .share-row { display: flex; gap: 8px; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
-        .share-btn { width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 0.8rem; }
+        .share-bar { display: flex; align-items: center; gap: 8px; border-top: 1px solid #f0f0f0; padding-top: 8px; }
+        .share-icons a { font-size: 1rem; text-decoration: none; margin-left: 10px; }
 
-        .contact-wrap { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
-        .contact-item { background: white; padding: 12px 25px; border-radius: 50px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-decoration: none; color: inherit; font-weight: bold; transition: 0.3s; }
+        .delete-btn { position: absolute; top: 5px; left: 5px; background: #ea4335; color: white; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: none; z-index: 10; }
 
-        footer { text-align: center; padding: 40px; background: #222; color: #fff; margin-top: 60px; }
+        .contact-wrap { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .contact-item { background: white; padding: 12px 25px; border-radius: 50px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-decoration: none; color: var(--primary); font-size: 0.95rem; font-weight: bold; }
+
+        footer { text-align: center; padding: 30px; background: #222; color: #fff; margin-top: 50px; }
     </style>
 </head>
 <body>
 
-    <header class="cover-photo">
-        <img src="cover.jpg" alt="غلاف إربد تقرأ">
-    </header>
+    <header class="cover-photo"><img src="cover.jpg" alt="غلاف إربد تقرأ"></header>
 
     <nav>
         <div class="nav-links">
@@ -71,163 +72,174 @@
             <a href="#events-hub">مركز الفعاليات</a>
             <a href="#contact">تواصل معنا</a>
         </div>
-        <button class="admin-login-btn" onclick="checkPassword()">دخول الإدارة</button>
+        <button class="admin-login-btn" onclick="checkAdminPassword()">دخول الإدارة</button>
     </nav>
 
     <div class="container">
-
         <div id="adminPanel">
-            <h3 style="margin-bottom:15px;">لوحة الإدارة</h3>
-            <div class="form-group"><input type="text" id="pTitle" placeholder="العنوان (يُطبق على جميع الصور المختارة)"></div>
-            <div class="form-group"><textarea id="pDesc" rows="2" placeholder="التفاصيل أو الشرح..."></textarea></div>
+            <h3 style="margin-bottom:15px; color: var(--blue);">لوحة الإدارة</h3>
+            <div class="form-group"><input type="text" id="pTitle" placeholder="عنوان الخبر أو الألبوم"></div>
+            <div class="form-group"><textarea id="pDesc" rows="3" placeholder="تفاصيل الخبر (اتركه فارغاً للألبومات)..."></textarea></div>
             <div class="form-group">
-                <div class="file-upload-wrapper" onclick="document.getElementById('pImgFile').click()">
-                    <p id="fileLabel">يمكنك اختيار صورة واحدة أو أكثر</p>
-                    <input type="file" id="pImgFile" accept="image/*" multiple style="display:none" onchange="updateFileName()">
-                </div>
+                <input type="file" id="pImgFile" accept="image/*" multiple onchange="document.getElementById('fileLabel').innerText = this.files.length + ' صور مختارة'">
+                <p id="fileLabel" style="font-size:0.8rem; margin-top:5px; color:#666;"></p>
             </div>
             <div class="form-group">
                 <select id="pType">
-                    <option value="cur">فعاليتنا (أخبار مقامـة)</option>
-                    <option value="gallery">معرض الفعاليات (رفع متعدد)</option>
-                    <option value="up">فعالياتنا القادمة (دعوات)</option>
+                    <option value="curList">فعاليتنا</option>
+                    <option value="galleryList">معرض الفعاليات (ألبومات صور)</option>
+                    <option value="upList">فعاليتنا القادمة</option>
                 </select>
             </div>
-            <button class="btn-publish" onclick="addNewEvent()">نشر الآن</button>
+            <button class="btn-publish" onclick="addNewEvent()">نشر الخبر</button>
         </div>
 
         <section id="about">
             <h2 class="section-title">من نحن</h2>
-            <div class="info-card">
-                <h3>"إربد تقرأ"</h3>
-                <p>مبادرة ثقافية اجتماعية شبابية آمنت منذ انطلاقتها عام 2017 برؤية من الأستاذ محمود علاونة بأن المعرفة هي الرافعة الحقيقية للتغيير.</p>
-            </div>
-            <div class="info-card" style="border-right-color: var(--purple);">
-                <h3>رؤيتنا</h3>
-                <p>نحو جيل قارئ، مبدع، ومتمكن يقود المشهد الثقافي والاجتماعي في الأردن انطلاقاً من إربد.</p>
-            </div>
-            <div class="info-card">
-                <h3>رسالتنا</h3>
-                <p>الاستثمار في طاقات الشباب عبر بيئة محفزة تجمع بين التعلم والابتكار، وتعزيز قيم القراءة والحوار النقدي.</p>
-            </div>
-            <div class="info-card" style="border-right-color: var(--purple);">
-                <h3>قيمنا</h3>
-                <p>التمكين الشبابي، العدالة المعرفية، الشغف والتميز، والمسؤولية المجتمعية بربط الثقافة بالفعل الاجتماعي.</p>
-            </div>
+            <div class="info-card"><h3>"إربد تقرأ"</h3><p>مبادرة ثقافية اجتماعية شبابية آمنت منذ انطلاقتها عام 2017 برؤية من الأستاذ محمود علاونة بأن المعرفة هي الرافعة الحقيقية للتغيير.</p></div>
+            <div class="info-card" style="border-right-color: var(--purple);"><h3>رؤيتنا</h3><p>نحو جيل قارئ، مبدع، ومتمكن يقود المشهد الثقافي والاجتماعي في الأردن انطلاقاً من إربد.</p></div>
+            <div class="info-card"><h3>رسالتنا</h3><p>الاستثمار في طاقات الشباب عبر بيئة محفزة تجمع بين التعلم والابتكار، وتعزيز قيم القراءة والحوار النقدي.</p></div>
+            <div class="info-card" style="border-right-color: var(--purple);"><h3>قيمنا</h3><p>التمكين الشبابي، العدالة المعرفية، الشغف والتميز، والمسؤولية المجتمعية بربط الثقافة بالفعل الاجتماعي.</p></div>
         </section>
-
-        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
 
         <section id="events-hub">
             <h2 class="section-title">مركز الفعاليات</h2>
             <div class="events-grid-triple">
-                
-                <div class="column">
-                    <h3 class="column-h3"><i class="fas fa-bullhorn"></i> فعاليتنا</h3>
-                    <div id="curList"><p style="text-align:center; color:#999">لا يوجد أخبار حالياً</p></div>
-                </div>
-
-                <div class="column">
-                    <h3 class="column-h3"><i class="fas fa-images"></i> معرض الفعاليات</h3>
-                    <div id="galleryList"><p style="text-align:center; color:#999">المعرض فارغ حالياً</p></div>
-                </div>
-
-                <div class="column">
-                    <h3 class="column-h3"><i class="fas fa-calendar-alt"></i> فعالياتنا القادمة</h3>
-                    <div id="upList"><p style="text-align:center; color:#999">لا يوجد دعوات حالياً</p></div>
-                </div>
-
+                <div class="column"><h3 class="column-h3">فعاليتنا</h3><div class="scroll-area" id="curList"></div></div>
+                <div class="column"><h3 class="column-h3">معرض الفعاليات</h3><div class="scroll-area" id="galleryList"></div></div>
+                <div class="column"><h3 class="column-h3">فعاليتنا القادمة</h3><div class="scroll-area" id="upList"></div></div>
             </div>
         </section>
 
         <section id="contact">
-            <h2 class="section-title">اتصل بنا</h2>
+            <h2 class="section-title">تواصل معنا</h2>
             <div class="contact-wrap">
-                <a href="https://wa.me/962795583081" class="contact-item" target="_blank">
-                    <i class="fab fa-whatsapp" style="color:#25D366"></i> 00962795583081
-                </a>
-                <a href="https://www.facebook.com/share/1CoQMsvXz7/" class="contact-item" target="_blank">
-                    <i class="fab fa-facebook" style="color:#1877F2"></i> صفحة إربد تقرأ
-                </a>
-                <div class="contact-item">
-                    <i class="fas fa-envelope" style="color:#EA4335"></i> Irbidreads@gmail.com
-                </div>
+                <a href="https://wa.me/962795583081" class="contact-item" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366"></i> +962795583081</a>
+                <a href="https://www.facebook.com/share/1CoQMsvXz7/" class="contact-item" target="_blank"><i class="fab fa-facebook" style="color:#1877F2"></i>  إربد تقرأ</a>
+                <div class="contact-item"><i class="fas fa-envelope" style="color:#EA4335"></i> Irbidreads@gmail.com</div>
             </div>
         </section>
-
     </div>
 
     <footer><p>جميع الحقوق محفوظة لمبادرة إربد تقرأ &copy; 2026</p></footer>
 
     <script>
         let isLoggedIn = false;
+        let allPostsData = {}; 
 
-        function checkPassword() {
-            var pass = prompt("الرجاء إدخال رمز الدخول السري للإدارة:");
-            if (pass === "Alawnh1970") {
+        function checkAdminPassword() {
+            if (prompt("الرمز السري:") === "Alawnh1970") {
                 isLoggedIn = true;
                 document.getElementById('adminPanel').style.display = 'block';
-                document.querySelectorAll('.delete-btn').forEach(btn => btn.style.display = 'flex');
-            } else { alert("الرمز السري خطأ!"); }
-        }
-
-        function updateFileName() {
-            var files = document.getElementById('pImgFile').files;
-            var label = document.getElementById('fileLabel');
-            if (files.length > 1) {
-                label.innerText = "تم اختيار " + files.length + " صور";
-            } else if (files.length === 1) {
-                label.innerText = files[0].name;
+                document.querySelectorAll('.delete-btn').forEach(b => b.style.display = 'block');
             }
         }
 
         function addNewEvent() {
-            if (!isLoggedIn) return;
-            var title = document.getElementById('pTitle').value;
-            var desc = document.getElementById('pDesc').value;
-            var type = document.getElementById('pType').value;
-            var fileInput = document.getElementById('pImgFile');
+            const title = document.getElementById('pTitle').value;
+            const desc = document.getElementById('pDesc').value;
+            const targetId = document.getElementById('pType').value;
+            const files = document.getElementById('pImgFile').files;
+            if (!title || files.length === 0) return alert("أكمل البيانات");
 
-            if(!title || fileInput.files.length === 0) { alert("يرجى إدخال العنوان واختيار صورة واحدة على الأقل"); return; }
-
-            // معالجة جميع الصور المختارة
-            Array.from(fileInput.files).forEach(file => {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    var cardId = 'id-' + Math.random().toString(36).substr(2, 9);
-                    var shareText = encodeURIComponent("مبادرة إربد تقرأ: " + title);
-                    
-                    var html = `
-                        <div class="event-card" id="${cardId}">
-                            <button class="delete-btn" style="display:flex" onclick="deleteItem('${cardId}')"><i class="fas fa-trash"></i></button>
-                            <img src="${e.target.result}">
-                            <h4>${title}</h4>
-                            <p style="font-size:0.85rem; color:#555">${desc}</p>
-                            <div class="share-row">
-                                <a href="https://wa.me/?text=${shareText}" target="_blank" class="share-btn" style="background:#25D366"><i class="fab fa-whatsapp"></i></a>
-                                <a href="https://www.facebook.com/sharer/sharer.php?u=${window.location.href}" target="_blank" class="share-btn" style="background:#1877F2"><i class="fab fa-facebook-f"></i></a>
-                            </div>
-                        </div>`;
-                    
-                    var targetId = (type === 'cur') ? 'curList' : (type === 'up' ? 'upList' : 'galleryList');
-                    var list = document.getElementById(targetId);
-                    if(list.innerText.includes("حالياً") || list.innerText.includes("فارغ")) list.innerHTML = "";
-                    list.innerHTML = html + list.innerHTML;
+            let imagesArray = [];
+            let processed = 0;
+            Array.from(files).forEach(file => {
+                let reader = new FileReader();
+                reader.onload = (e) => {
+                    imagesArray.push(e.target.result);
+                    processed++;
+                    if (processed === files.length) createPost(title, desc, imagesArray, targetId);
                 };
                 reader.readAsDataURL(file);
             });
-            
-            alert("تمت معالجة النشر بنجاح!");
-            // تفريغ المدخلات بعد النشر
-            document.getElementById('pTitle').value = "";
-            document.getElementById('pDesc').value = "";
-            document.getElementById('pImgFile').value = "";
-            document.getElementById('fileLabel').innerText = "يمكنك اختيار صورة واحدة أو أكثر";
         }
 
-        function deleteItem(id) {
-            if(confirm("هل أنت متأكد من الحذف؟")) document.getElementById(id).remove();
+        function createPost(title, desc, images, targetId) {
+            const cardId = 'id-' + Date.now();
+            // تعديل: إذا كان في معرض الفعاليات، نجعل الوصف فارغاً ليعامل كألبوم صور فقط
+            const finalDesc = (targetId === "galleryList") ? "" : desc;
+            allPostsData[cardId] = { title, desc: finalDesc, images, type: targetId };
+
+            let thumbsHtml = '';
+            for (let i = 0; i < Math.min(images.length, 2); i++) {
+                thumbsHtml += `<img src="${images[i]}" alt="img">`;
+            }
+
+            const siteUrl = encodeURIComponent(window.location.href);
+            const shareTitle = encodeURIComponent("خبر من مبادرة إربد تقرأ: " + title);
+
+            const html = `
+                <div class="post-card" id="${cardId}">
+                    <button class="delete-btn" style="display:${isLoggedIn?'block':'none'}" onclick="deleteItem('${cardId}')"><i class="fas fa-trash"></i></button>
+                    <h4 onclick="openFullNews('${cardId}')">${title}</h4>
+                    <div class="thumb-grid">
+                        ${thumbsHtml}
+                        <div class="more-box" onclick="openFullNews('${cardId}')">
+                            <i class="fas fa-plus"></i><span>${targetId === "galleryList" ? 'عرض الألبوم' : 'المزيد'}</span>
+                        </div>
+                    </div>
+                    <div class="share-bar">
+                        <div class="share-icons">
+                            <a href="https://wa.me/?text=${shareTitle}%20${siteUrl}" target="_blank" style="color:#25D366"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=${siteUrl}" target="_blank" style="color:#1877F2"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.facebook.com/dialog/send?link=${siteUrl}&app_id=291494419107518&redirect_uri=${siteUrl}" target="_blank" style="color:#0084FF"><i class="fab fa-facebook-messenger"></i></a>
+                            <a href="https://t.me/share/url?url=${siteUrl}&text=${shareTitle}" target="_blank" style="color:#0088cc"><i class="fab fa-telegram"></i></a>
+                        </div>
+                    </div>
+                </div>`;
+            document.getElementById(targetId).insertAdjacentHTML('afterbegin', html);
+            document.getElementById('pTitle').value = ""; document.getElementById('pDesc').value = "";
+            document.getElementById('pImgFile').value = ""; document.getElementById('fileLabel').innerText = "";
         }
+
+        function openFullNews(cardId) {
+            const data = allPostsData[cardId];
+            if (!data) return;
+
+            const win = window.open("", "_blank");
+            const shareTitle = encodeURIComponent("من مبادرة إربد تقرأ: " + data.title);
+            const siteUrl = encodeURIComponent(window.location.href);
+            let imgsHtml = data.images.map(img => `<img src="${img}" style="width:100%; border-radius:12px; margin-bottom:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">`).join('');
+
+            // تعديل: إخفاء حقل الوصف إذا كان ألبوم صور (معرض الفعاليات)
+            const descriptionHtml = data.desc ? `<p>${data.desc}</p>` : "";
+            const headerLabel = data.type === "galleryList" ? "ألبوم صور:" : "تفاصيل الخبر:";
+
+            win.document.write(`
+                <html dir="rtl"><head><title>${data.title}</title>
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+                <style>
+                    body{font-family:'Cairo',sans-serif; background:#f0f2f5; padding:20px; text-align:right;}
+                    .box{max-width:800px; margin:0 auto; background:#fff; padding:35px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+                    h1{color:#6a1b9a; border-bottom:3px solid #f0f0f0; padding-bottom:15px; margin-bottom:20px; font-weight:900;}
+                    p{font-size:1.2rem; line-height:1.9; color:#333; white-space:pre-wrap; margin-bottom:30px;}
+                    .share-top{display:flex; justify-content:space-between; align-items:center; background:#f8f9fa; padding:15px 25px; border-radius:12px; margin-bottom:25px; border:1px solid #eee;}
+                    .share-top a{font-size:1.7rem; margin-right:15px; text-decoration:none;}
+                    .close-btn{width:100%; padding:15px; background:#2c3e50; color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:bold; font-family:'Cairo'; font-size:1rem; margin-top:20px;}
+                </style></head>
+                <body>
+                    <div class="box">
+                        <div class="share-top">
+                            <span style="font-weight:bold; color:#666;"><i class="fas fa-share-alt"></i> مشاركة الـ ${data.type === "galleryList" ? 'ألبوم' : 'خبر'}:</span>
+                            <div>
+                                <a href="https://wa.me/?text=${shareTitle}%20${siteUrl}" target="_blank" style="color:#25D366"><i class="fab fa-whatsapp"></i></a>
+                                <a href="https://www.facebook.com/sharer/sharer.php?u=${siteUrl}" target="_blank" style="color:#1877F2"><i class="fab fa-facebook"></i></a>
+                                <a href="https://www.facebook.com/dialog/send?link=${siteUrl}&app_id=291494419107518&redirect_uri=${siteUrl}" target="_blank" style="color:#0084FF"><i class="fab fa-facebook-messenger"></i></a>
+                                <a href="https://t.me/share/url?url=${siteUrl}&text=${shareTitle}" target="_blank" style="color:#0088cc"><i class="fab fa-telegram"></i></a>
+                            </div>
+                        </div>
+                        <h1>${data.title}</h1>
+                        ${descriptionHtml}
+                        <h3 style="margin-bottom:15px; color:#2980b9; font-size:1rem;">${headerLabel}</h3>
+                        ${imgsHtml}
+                        <button class="close-btn" onclick="window.close()">إغلاق الصفحة</button>
+                    </div>
+                </body></html>`);
+        }
+
+        function deleteItem(id) { if(confirm("حذف؟")) { document.getElementById(id).remove(); delete allPostsData[id]; } }
     </script>
 </body>
 </html>
